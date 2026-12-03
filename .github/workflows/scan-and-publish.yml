@@ -47,6 +47,9 @@ jobs:
           WALMART_KEY_VERSION: ${{ secrets.WALMART_KEY_VERSION }}
           WALMART_PRIVATE_KEY: ${{ secrets.WALMART_PRIVATE_KEY }}
           WALMART_PUBLISHER_ID: ${{ secrets.WALMART_PUBLISHER_ID }}
+          IMPACT_ACCOUNT_SID: ${{ secrets.IMPACT_ACCOUNT_SID }}
+          IMPACT_AUTH_TOKEN: ${{ secrets.IMPACT_AUTH_TOKEN }}
+          BESTBUY_API_KEY: ${{ secrets.BESTBUY_API_KEY }}
 
       - name: Save price history
         run: |
