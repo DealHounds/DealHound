@@ -63,9 +63,11 @@
     });
     const open = el('a', { className: 'btn ghost', href: url, target: '_blank', rel: 'sponsored nofollow noopener', textContent: 'Open deal' });
 
-    const sub = el('div', { className: 'sub' },
-      `${p.store} · ${money(p.price, p.currency)} (was ${money(p.originalPrice, p.currency)}) · `,
-      el('b', { textContent: `${p.discountPercent}% off` }));
+    const sub = p.kind === 'pick'
+      ? el('div', { className: 'sub' }, el('b', { textContent: 'Hound’s pick' }), ` · ${p.store}`)
+      : el('div', { className: 'sub' },
+        `${p.store} · ${money(p.price, p.currency)} (was ${money(p.originalPrice, p.currency)}) · `,
+        el('b', { textContent: `${p.discountPercent}% off` }));
     const body = el('div', {}, el('h2', { textContent: p.title }), sub, tabs, text, counter,
       el('div', { className: 'actions' }, copy, xLink, fbLink, open));
     show('x');
