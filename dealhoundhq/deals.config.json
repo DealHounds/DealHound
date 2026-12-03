@@ -16,6 +16,11 @@
     ],
     "amazonShowPrice": false
   },
+  "picks": {
+    "enabled": true,
+    "file": "picks.json",
+    "maxAgeDays": 14
+  },
   "amazon": {
     "enabled": false,
     "marketplace": "www.amazon.com",
