@@ -8,6 +8,8 @@ import { buildSocial } from './social.js';
 import * as amazon from './sources/amazon.js';
 import * as ebay from './sources/ebay.js';
 import * as walmart from './sources/walmart.js';
+import * as impact from './sources/impact.js';
+import * as bestbuy from './sources/bestbuy.js';
 import { fetchFeed } from './sources/feed.js';
 import { loadPicks } from './sources/picks.js';
 
@@ -23,6 +25,8 @@ export async function runScan() {
   if (cfg.amazon?.enabled) jobs.push(['Amazon', () => amazon.fetchDeals(cfg.amazon, cfg)]);
   if (cfg.ebay?.enabled) jobs.push(['eBay', () => ebay.fetchDeals(cfg.ebay, cfg)]);
   if (cfg.walmart?.enabled) jobs.push(['Walmart', () => walmart.fetchDeals(cfg.walmart, cfg)]);
+  if (cfg.impact?.enabled) jobs.push(['Impact', () => impact.fetchDeals(cfg.impact, cfg)]);
+  if (cfg.bestbuy?.enabled) jobs.push(['Best Buy', () => bestbuy.fetchDeals(cfg.bestbuy, cfg)]);
   for (const f of cfg.feeds || []) if (f.enabled) jobs.push([f.store, () => fetchFeed(f)]);
 
   const picksOn = cfg.picks?.enabled !== false;
