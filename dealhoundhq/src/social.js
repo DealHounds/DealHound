@@ -79,19 +79,66 @@ export function captionsFor(d, social = {}, siteName = 'DealHoundHQ') {
   return { x, facebook, instagram };
 }
 
-/** Adds share captions to every deal; returns the top picks for posting. */
-export function buildSocial(deals, cfg) {
+/** Captions for a hand-picked deal: no price, a "see today's price" call to action. */
+export function captionsForPick(p, social = {}, siteName = 'DealHoundHQ') {
+  const disclosure = social.disclosure || '#ad';
+  const tags = [...(social.hashtags || ['#deals']), tagFor(p.category)].filter(Boolean);
+  const where = siteName + (social.siteUrl ? ` (${social.siteUrl})` : '');
+  const note = p.note ? shorten(p.note, 200) : `Spotted a good one at ${p.store}.`;
+
+  const xTail = ` ${'x'.repeat(X_LINK_LENGTH)} ${tags.slice(0, 2).join(' ')}`;
+  const xHead = `${disclosure} 🐾 Hound's pick: `;
+  const room = X_LIMIT - xHead.length - xTail.length - 4;
+  const titleRoom = Math.max(30, Math.min(110, room - 2));
+  const noteRoom = room - Math.min(titleRoom, p.title.length) - 3;
+  const xNote = noteRoom > 25 ? ` – ${shorten(note, noteRoom)}` : '';
+  const x = `${xHead}${shorten(p.title, titleRoom)}${xNote} ${p.url} ${tags.slice(0, 2).join(' ')}`;
+
+  const facebook = [
+    `${disclosure} 🐾 Hound's pick at ${p.store}!`,
+    '',
+    p.title,
+    note,
+    '',
+    `👉 Check today's price: ${p.url}`,
+    '',
+    `More deals every day on ${where}.`,
+    tags.join(' '),
+  ].join('\n');
+
+  const instagram = [
+    `${disclosure} 🐾 Hound's pick: ${shorten(p.title, 120)}`,
+    '',
+    note,
+    '',
+    `🔗 Link in bio for today's price. Find it on ${where}.`,
+    '',
+    [...tags, '#shopping', '#amazonfinds', '#dealsdaily'].join(' '),
+  ].join('\n');
+
+  return { x, facebook, instagram };
+}
+
+/** Adds share captions to every deal and pick; returns what to post (picks first, then top deals). */
+export function buildSocial(deals, cfg, handPicked = []) {
   const social = cfg.social || {};
   const siteName = cfg.siteName || 'DealHoundHQ';
   for (const d of deals) d.share = captionsFor(d, social, siteName);
-  const picks = [...deals].sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, social.postsPerScan ?? 15);
+  for (const p of handPicked) p.share = captionsForPick(p, social, siteName);
+  const top = [...deals].sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, social.postsPerScan ?? 15);
   return {
     generatedAt: new Date().toISOString(),
     note: 'Top deals to post. Every caption starts with a disclosure. Keep it there.',
-    posts: picks.map((d) => ({
+    posts: [
+      ...handPicked.map((p) => ({
+        id: p.id, kind: 'pick', store: p.store, title: p.title, note: p.note, image: p.image, url: p.url,
+        added: p.added, captions: p.share,
+      })),
+      ...top.map((d) => ({
       id: d.id, store: d.store, title: d.title, image: d.image, url: d.url,
       price: d.price, originalPrice: d.originalPrice, discountPercent: d.discountPercent,
       currency: d.currency, score: d.score, fetchedAt: d.fetchedAt, captions: d.share,
-    })),
+      })),
+    ],
   };
 }
