@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>DealHoundHQ: the best deals, sniffed out daily</title>
+  <meta name="description" content="The best deals from Amazon, Walmart, eBay and more, ranked and updated all day." />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DealHoundHQ: the best deals, sniffed out daily" />
+  <meta property="og:description" content="Our hound sniffs out the best deals from Amazon, Walmart, eBay and more. Updated all day." />
+  <meta property="og:image" content="og-image.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="brandbar">
+    <div class="brandbar-row">
+      <a class="brand" href="./" aria-label="DealHoundHQ home">
+        <img class="wordmark" src="logo-wordmark.png" alt="DealHound" width="1000" height="227" />
+      </a>
+      <button id="installBtn" class="install" hidden>Install app</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1>We sniff out the <span class="hot">best deals</span> online</h1>
+      <p>Real price drops from Amazon and more, ranked by how good they are. Updated <span id="updated">…</span></p>
+    </div>
+    <img class="hero-hound" src="hound.jpg" alt="Bloodhound sniffing the ground" width="900" height="645" />
+  </section>
+
+  <div class="top">
+
+    <div class="controls">
+      <input id="q" type="search" placeholder="Search deals" autocomplete="off" aria-label="Search deals" />
+      <select id="sort" aria-label="Sort">
+        <option value="top">Top picks</option>
+        <option value="discount">Biggest % off</option>
+        <option value="savings">Most $ saved</option>
+        <option value="newest">Newest</option>
+        <option value="price">Lowest price</option>
+      </select>
+    </div>
+    <div class="chips" id="minChips" role="group" aria-label="Minimum discount"></div>
+    <div class="chips" id="storeChips" role="group" aria-label="Stores"></div>
+    <div class="chips scroll" id="catChips" role="group" aria-label="Categories"></div>
+  </div>
+
+  <div id="demoBanner" class="demo" hidden>Demo data. These are sample listings so you can preview the site; run a scan to load real deals.</div>
+
+  <main>
+    <p id="count" class="count" aria-live="polite"></p>
+    <section id="grid" class="grid"></section>
+    <div id="empty" class="empty" hidden>
+      <img src="hound.jpg" alt="" width="900" height="645" />
+      <p><strong>The hound's still sniffing.</strong><br />No deals match those filters right now. Try a lower minimum or another store.</p>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <p class="foot-links"><a href="posts.html">Social post kit</a></p>
+    <img class="foot-logo" src="logo-wordmark.png" alt="DealHound" width="1000" height="227" loading="lazy" />
+    <p><strong>Affiliate disclosure:</strong> We earn a commission when you buy through links on this site, at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>
+    <p>Prices and availability are accurate as of the date/time shown and are subject to change. Any price and availability information displayed on the retailer's site at the time of purchase will apply to the purchase of the product.</p>
+  </footer>
+
+  <template id="cardTpl">
+    <article class="card">
+      <a class="img-wrap" target="_blank" rel="sponsored nofollow noopener">
+        <img loading="lazy" alt="" />
+        <span class="off"></span>
+      </a>
+      <div class="body">
+        <div class="meta"><span class="store"></span><span class="flags"></span></div>
+        <h2 class="title"><a target="_blank" rel="sponsored nofollow noopener"></a></h2>
+        <div class="prices">
+          <span class="now"></span>
+          <span class="was"></span>
+        </div>
+        <div class="save"></div>
+        <a class="go" target="_blank" rel="sponsored nofollow noopener">Get deal</a>
+        <div class="row2">
+          <span class="asof"></span>
+          <button type="button" class="share">Share</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js" defer></script>
+</body>
+</html>

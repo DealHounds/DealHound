@@ -1,0 +1,167 @@
+{
+  "siteName": "DealHoundHQ",
+  "minDiscountPercent": 10,
+  "maxDiscountPercent": 92,
+  "minOriginalPrice": 15,
+  "maxDealsOnSite": 300,
+  "keepFailedSourceDealsHours": 20,
+  "social": {
+    "postsPerScan": 15,
+    "siteUrl": "",
+    "disclosure": "#ad",
+    "hashtags": [
+      "#deals",
+      "#sale",
+      "#DealHound"
+    ],
+    "amazonShowPrice": false
+  },
+  "amazon": {
+    "enabled": false,
+    "marketplace": "www.amazon.com",
+    "region": "NA",
+    "pagesPerSearch": 2,
+    "condition": "New",
+    "searches": [
+      {
+        "keywords": "headphones",
+        "searchIndex": "Electronics",
+        "category": "Electronics"
+      },
+      {
+        "keywords": "smart home",
+        "searchIndex": "Electronics",
+        "category": "Electronics"
+      },
+      {
+        "keywords": "laptop accessories",
+        "searchIndex": "Computers",
+        "category": "Computers"
+      },
+      {
+        "keywords": "kitchen",
+        "searchIndex": "HomeAndKitchen",
+        "category": "Home & Kitchen"
+      },
+      {
+        "keywords": "vacuum",
+        "searchIndex": "HomeAndKitchen",
+        "category": "Home & Kitchen"
+      },
+      {
+        "keywords": "power tools",
+        "searchIndex": "ToolsAndHomeImprovement",
+        "category": "Tools"
+      },
+      {
+        "keywords": "toys",
+        "searchIndex": "ToysAndGames",
+        "category": "Toys"
+      },
+      {
+        "keywords": "fitness",
+        "searchIndex": "SportsAndOutdoors",
+        "category": "Sports & Outdoors"
+      },
+      {
+        "keywords": "skin care",
+        "searchIndex": "Beauty",
+        "category": "Beauty"
+      },
+      {
+        "keywords": "video games",
+        "searchIndex": "VideoGames",
+        "category": "Gaming"
+      }
+    ]
+  },
+  "ebay": {
+    "enabled": true,
+    "marketplace": "EBAY_US",
+    "newOnly": true,
+    "searches": [
+      {
+        "q": "wireless headphones",
+        "category": "Electronics"
+      },
+      {
+        "q": "smart watch",
+        "category": "Electronics"
+      },
+      {
+        "q": "4k tv",
+        "category": "Electronics"
+      },
+      {
+        "q": "laptop",
+        "category": "Computers"
+      },
+      {
+        "q": "gaming",
+        "category": "Gaming"
+      },
+      {
+        "q": "air fryer",
+        "category": "Home & Kitchen"
+      },
+      {
+        "q": "kitchenaid",
+        "category": "Home & Kitchen"
+      },
+      {
+        "q": "robot vacuum",
+        "category": "Home & Kitchen"
+      },
+      {
+        "q": "dewalt",
+        "category": "Tools"
+      },
+      {
+        "q": "milwaukee tool",
+        "category": "Tools"
+      },
+      {
+        "q": "lego",
+        "category": "Toys"
+      },
+      {
+        "q": "nike shoes",
+        "category": "Fashion"
+      }
+    ]
+  },
+  "walmart": {
+    "enabled": false,
+    "searches": [
+      {
+        "query": "tv",
+        "category": "Electronics"
+      },
+      {
+        "query": "air fryer",
+        "category": "Home & Kitchen"
+      },
+      {
+        "query": "lego",
+        "category": "Toys"
+      }
+    ]
+  },
+  "feeds": [
+    {
+      "enabled": false,
+      "store": "Lowe's",
+      "source": "feeds/lowes.csv",
+      "category": "Home Improvement",
+      "columns": {
+        "id": "SKU",
+        "title": "Name",
+        "price": "SalePrice",
+        "originalPrice": "RetailPrice",
+        "url": "TrackingURL",
+        "image": "ImageURL",
+        "category": "Category"
+      }
+    }
+  ]
+}

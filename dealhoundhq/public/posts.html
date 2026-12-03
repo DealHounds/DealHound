@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>DealHoundHQ: social post kit</title>
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="favicon.png" type="image/png" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .kit { max-width: 900px; margin: 0 auto; padding: 16px 12px 40px; }
+    .kit h1 { font-size: clamp(24px, 4vw, 36px); margin: 8px 4px 6px; letter-spacing: -.02em; }
+    .kit .intro { margin: 0 4px 18px; color: var(--muted); line-height: 1.5; }
+    .post { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px; margin-bottom: 14px; display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; }
+    .post .thumb { width: 96px; height: 96px; border-radius: 10px; background: #fff; object-fit: contain; display: grid; place-items: center; font-weight: 900; font-size: 32px; color: #ccc; border: 1px solid var(--line); }
+    .post h2 { font-size: 16px; margin: 0 0 4px; line-height: 1.3; }
+    .post .sub { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+    .post .sub b { color: var(--hot); }
+    .tabs { display: flex; gap: 6px; margin-bottom: 8px; flex-wrap: wrap; }
+    .tab { font: inherit; font-size: 13px; font-weight: 700; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: transparent; color: inherit; cursor: pointer; min-height: 34px; }
+    .tab[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .post textarea { width: 100%; min-height: 150px; font: 14px/1.45 ui-sans-serif, system-ui, sans-serif; border-radius: 10px; border: 1px solid var(--line); padding: 10px; background: var(--paper); color: inherit; resize: vertical; box-sizing: border-box; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .btn { font: inherit; font-size: 14px; font-weight: 750; padding: 9px 14px; border-radius: 10px; border: 0; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; min-height: 40px; }
+    .btn.primary { background: var(--hot); color: #fff; }
+    .btn.ghost { background: transparent; border: 1px solid var(--line); color: inherit; }
+    .count-ok { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .count-bad { font-size: 12px; color: var(--hot); margin-top: 4px; font-weight: 700; }
+    @media (max-width: 560px) { .post { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+  <header class="brandbar">
+    <div class="brandbar-row">
+      <a class="brand" href="./" aria-label="Back to DealHoundHQ">
+        <img class="wordmark" src="logo-wordmark.png" alt="DealHound" width="1000" height="227" />
+      </a>
+    </div>
+  </header>
+
+  <main class="kit">
+    <h1>Social post kit</h1>
+    <p class="intro">Today's best deals, with captions ready for X, Facebook and Instagram. Every caption starts with <b>#ad</b>. Keep it there, because Amazon and the FTC require it on posts with affiliate links. Updated <span id="updated">…</span>.</p>
+    <div id="demoBanner" class="demo" hidden>Demo data. These are sample captions; run a scan to load real deals.</div>
+    <section id="list"></section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="posts.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,15 @@
+{
+  "name": "dealhoundhq",
+  "version": "1.0.0",
+  "description": "Finds the best deals on Amazon, eBay, Walmart and affiliate feeds, adds your affiliate links, and publishes them to an installable deals website.",
+  "type": "module",
+  "private": true,
+  "engines": { "node": ">=22.9" },
+  "scripts": {
+    "scan": "node --env-file-if-exists=.env src/scan.js",
+    "serve": "node --env-file-if-exists=.env src/server.js",
+    "start": "node --env-file-if-exists=.env src/server.js --scan-every 120",
+    "demo": "node src/demo.js && node src/server.js",
+    "test": "node --test test/*.test.js"
+  }
+}
