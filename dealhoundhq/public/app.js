@@ -36,7 +36,7 @@
     $('minChips').replaceChildren(...mins.map((m) =>
       chip(m === 0 ? 'All deals' : `${m}%+ off`, state.min === m, () => { state.min = m; save(); renderChips(); render(); }, 'hot')));
 
-    const stores = data.stores?.length ? data.stores : [...new Set(data.deals.map((d) => d.store))];
+    const stores = data.stores?.length ? data.stores : [...new Set([...(data.picks || []), ...data.deals].map((d) => d.store))];
     $('storeChips').replaceChildren(
       chip('All stores', state.stores.size === 0, () => { state.stores.clear(); renderChips(); render(); }),
       ...stores.map((s) => chip(s, state.stores.has(s), () => {
@@ -45,10 +45,38 @@
       })),
     );
 
-    const cats = ['All', ...[...new Set(data.deals.map((d) => d.category).filter(Boolean))].sort()];
+    const cats = ['All', ...[...new Set([...(data.picks || []), ...data.deals].map((d) => d.category).filter(Boolean))].sort()];
     if (!cats.includes(state.cat)) state.cat = 'All';
     $('catChips').replaceChildren(...cats.map((c) =>
       chip(c === 'All' ? 'All categories' : c, state.cat === c, () => { state.cat = c; renderChips(); render(); })));
+  }
+
+  function matches(d) {
+    const q = state.q.trim().toLowerCase();
+    return (state.stores.size === 0 || state.stores.has(d.store)) &&
+      (state.cat === 'All' || d.category === state.cat) &&
+      (!q || d.title.toLowerCase().includes(q) || (d.note || '').toLowerCase().includes(q) || (d.category || '').toLowerCase().includes(q));
+  }
+
+  function pickCard(p) {
+    const node = $('cardTpl').content.firstElementChild.cloneNode(true);
+    node.classList.add('is-pick');
+    const url = safeUrl(p.url);
+    node.querySelectorAll('a').forEach((a) => (a.href = url));
+    const img = node.querySelector('img');
+    if (p.image) { img.src = p.image; img.alt = p.title; img.onerror = () => img.replaceWith(placeholder(p)); }
+    else img.replaceWith(placeholder(p));
+    node.querySelector('.off').textContent = 'PICK';
+    node.querySelector('.store').textContent = p.store;
+    node.querySelector('.title a').textContent = p.title;
+    node.querySelector('.prices').remove();
+    node.querySelector('.save').className = 'note';
+    node.querySelector('.note').textContent = p.note || '';
+    node.querySelector('.go').textContent = `See today's price`;
+    node.querySelector('.go').setAttribute('aria-label', `See today's price at ${p.store}`);
+    node.querySelector('.asof').textContent = `Picked ${new Date(p.added).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}`;
+    node.querySelector('.share').addEventListener('click', () => share(p, url));
+    return node;
   }
 
   function visibleDeals() {
@@ -127,10 +155,14 @@
   }
 
   function render() {
+    const picks = (data.picks || []).filter(matches);
+    $('picks').replaceChildren(...picks.map(pickCard));
+    $('picksWrap').hidden = picks.length === 0;
     const list = visibleDeals();
     $('grid').replaceChildren(...list.map(card));
-    $('empty').hidden = list.length > 0;
+    $('empty').hidden = list.length > 0 || picks.length > 0;
     $('count').textContent = `${list.length} deal${list.length === 1 ? '' : 's'}`;
+    $('count').hidden = list.length === 0 && picks.length > 0;
   }
 
   async function load() {
@@ -146,6 +178,7 @@
       return;
     }
     data.deals = Array.isArray(data.deals) ? data.deals : [];
+    data.picks = Array.isArray(data.picks) ? data.picks : [];
     topIds = new Set([...data.deals].sort((a, b) => (b.score || 0) - (a.score || 0)).slice(0, 10).map((d) => d.id));
     $('updated').textContent = data.generatedAt ? timeAgo(data.generatedAt) : 'recently';
     $('demoBanner').hidden = !data.demo;
