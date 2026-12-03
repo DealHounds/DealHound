@@ -146,3 +146,8 @@ body { background: var(--paper); }
   box-shadow: 0 8px 24px rgba(0,0,0,.25); z-index: 20; max-width: calc(100% - 32px);
 }
 .foot-links a { color: var(--hot); font-weight: 700; }
+
+.section-title { font-size: 20px; font-weight: 900; letter-spacing: -.01em; margin: 4px 4px 12px; }
+.picks { margin-bottom: 22px; }
+.card.is-pick { border-color: var(--hot); box-shadow: 0 0 0 1px var(--hot) inset; }
+.card .note { font-size: 13.5px; line-height: 1.4; color: var(--muted); margin-top: auto; }
