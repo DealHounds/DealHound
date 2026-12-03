@@ -82,6 +82,35 @@ It opens full screen with its own icon, works offline with the last deals it loa
 If you later want it in the App Store or Google Play, the same site can be wrapped with Capacitor or a
 "PWA to app store" service. No rewrite is needed.
 
+## Hound's picks (hand-picked deals, e.g. Amazon before API access)
+
+Amazon only opens its API after you've made sales, so until then you add Amazon deals by hand:
+
+1. Sign in to Amazon Associates, open the product on amazon.com, and use the **SiteStripe** bar at the top:
+   **Get Link → Text → Short link** (looks like `https://amzn.to/3abcXYZ`). It already contains your tag.
+2. On GitHub open `dealhoundhq/picks.json`, click the pencil, and add an entry:
+
+```json
+[
+  {
+    "url": "https://amzn.to/3abcXYZ",
+    "title": "Ninja 6-qt Air Fryer",
+    "note": "Lowest price I've seen this year, and the basket is dishwasher safe.",
+    "category": "Home & Kitchen",
+    "added": "2026-12-03"
+  }
+]
+```
+
+   Separate entries with a comma: `[ {...}, {...} ]`. `url` and `title` are required; `note`, `category`,
+   `added` and `image` are optional.
+3. Commit. Within a few minutes the pick shows at the top of the site under **Hound's picks** and in the
+   **Social post kit**, with ready-made captions.
+
+Picks show **no price** on purpose (you can't keep Amazon prices current without the API); the button says
+"See today's price". Picks disappear 14 days after their `added` date (change `picks.maxAgeDays` in
+`deals.config.json`). Picks work for any store's link, not just Amazon.
+
 ## Posting to social media
 
 Every scan writes `public/social-posts.json`: the top deals by score, each with captions for **X**,
