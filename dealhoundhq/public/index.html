@@ -20,7 +20,7 @@
 </head>
 <body>
   <header class="brandbar">
-    <div class="brandbar-row">
+    <div class="brandbar-row wrap">
       <a class="brand" href="./" aria-label="DealHoundHQ home">
         <img class="wordmark" src="logo-wordmark.png" alt="DealHound" width="1000" height="227" />
       </a>
@@ -28,72 +28,84 @@
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-text">
-      <h1>We sniff out the <span class="hot">best deals</span> online</h1>
-      <p>Real price drops from top stores, ranked by how good they are, plus our hand-picked finds. Updated <span id="updated">…</span></p>
+  <section class="intro">
+    <div class="wrap intro-row">
+      <div class="intro-text">
+        <h1>We sniff out the <span class="hot">best deals</span> online</h1>
+        <p>Real price drops from top stores, ranked by how good they are. Updated <span id="updated">…</span></p>
+      </div>
+      <img class="intro-hound" src="hound.jpg" alt="" width="900" height="645" />
     </div>
-    <img class="hero-hound" src="hound.jpg" alt="Bloodhound sniffing the ground" width="900" height="645" />
   </section>
 
-  <div class="top">
-
-    <div class="controls">
-      <input id="q" type="search" placeholder="Search deals" autocomplete="off" aria-label="Search deals" />
-      <select id="sort" aria-label="Sort">
-        <option value="top">Top picks</option>
-        <option value="discount">Biggest % off</option>
-        <option value="savings">Most $ saved</option>
-        <option value="newest">Newest</option>
-        <option value="price">Lowest price</option>
-      </select>
+  <div class="toolbar">
+    <div class="wrap">
+      <div class="toolbar-row">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="q" type="search" placeholder="Search deals" autocomplete="off" aria-label="Search deals" />
+        </label>
+        <select id="sort" class="select" aria-label="Sort">
+          <option value="top">Top picks</option>
+          <option value="discount">Biggest % off</option>
+          <option value="savings">Most $ saved</option>
+          <option value="newest">Newest</option>
+          <option value="price">Lowest price</option>
+        </select>
+      </div>
+      <div class="toolbar-row filters">
+        <div class="seg" id="minChips" role="group" aria-label="Minimum discount"></div>
+        <select id="storeSel" class="select" aria-label="Store"></select>
+        <select id="catSel" class="select" aria-label="Category"></select>
+      </div>
     </div>
-    <div class="chips" id="minChips" role="group" aria-label="Minimum discount"></div>
-    <div class="chips" id="storeChips" role="group" aria-label="Stores"></div>
-    <div class="chips scroll" id="catChips" role="group" aria-label="Categories"></div>
   </div>
 
-  <div id="demoBanner" class="demo" hidden>Demo data. These are sample listings so you can preview the site; run a scan to load real deals.</div>
+  <div id="demoBanner" class="demo" hidden>Preview with sample deals. Real deals appear after the first scan.</div>
 
-  <main>
-    <section id="picksWrap" class="picks" hidden>
-      <h2 class="section-title">🐾 Hound's picks</h2>
-      <div id="picks" class="grid"></div>
+  <main class="wrap">
+    <section id="picksWrap" class="section" hidden>
+      <div class="section-head"><h2>Hound's picks</h2><span class="section-note">Hand-picked by us</span></div>
+      <div id="picks" class="rail"></div>
     </section>
-    <p id="count" class="count" aria-live="polite"></p>
-    <section id="grid" class="grid"></section>
-    <div id="empty" class="empty" hidden>
-      <img src="hound.jpg" alt="" width="900" height="645" />
-      <p><strong>The hound's still sniffing.</strong><br />No deals match those filters right now. Try a lower minimum or another store.</p>
-    </div>
+
+    <section class="section">
+      <div class="section-head"><h2>All deals</h2><span id="count" class="section-note" aria-live="polite"></span></div>
+      <div id="grid" class="grid"></div>
+      <div id="empty" class="empty" hidden>
+        <img src="hound.jpg" alt="" width="900" height="645" />
+        <p><strong>The hound's still sniffing.</strong><br />No deals match those filters right now. Try a lower minimum or another store.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="foot">
-    <p class="foot-links"><a href="posts.html">Social post kit</a></p>
-    <img class="foot-logo" src="logo-wordmark.png" alt="DealHound" width="1000" height="227" loading="lazy" />
-    <p><strong>Affiliate disclosure:</strong> We earn a commission when you buy through links on this site, at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>
-    <p>Prices and availability are accurate as of the date/time shown and are subject to change. Any price and availability information displayed on the retailer's site at the time of purchase will apply to the purchase of the product.</p>
+    <div class="wrap">
+      <img class="foot-logo" src="logo-wordmark.png" alt="DealHound" width="1000" height="227" loading="lazy" />
+      <p class="foot-links"><a href="posts.html">Social post kit</a></p>
+      <p><strong>Affiliate disclosure:</strong> We earn a commission when you buy through links on this site, at no extra cost to you. As an Amazon Associate I earn from qualifying purchases.</p>
+      <p>Prices and availability are accurate as of the date/time shown and are subject to change. Any price and availability information displayed on the retailer's site at the time of purchase will apply to the purchase of the product.</p>
+    </div>
   </footer>
 
   <template id="cardTpl">
     <article class="card">
-      <a class="img-wrap" target="_blank" rel="sponsored nofollow noopener">
+      <a class="media" target="_blank" rel="sponsored nofollow noopener" tabindex="-1">
         <img loading="lazy" alt="" />
-        <span class="off"></span>
+        <span class="badge"></span>
       </a>
       <div class="body">
-        <div class="meta"><span class="store"></span><span class="flags"></span></div>
-        <h2 class="title"><a target="_blank" rel="sponsored nofollow noopener"></a></h2>
-        <div class="prices">
-          <span class="now"></span>
-          <span class="was"></span>
-        </div>
+        <div class="eyebrow"><span class="store"></span><span class="flag"></span></div>
+        <h3 class="title"><a target="_blank" rel="sponsored nofollow noopener"></a></h3>
+        <div class="prices"><span class="now"></span><span class="was"></span></div>
         <div class="save"></div>
-        <a class="go" target="_blank" rel="sponsored nofollow noopener">Get deal</a>
-        <div class="row2">
-          <span class="asof"></span>
-          <button type="button" class="share">Share</button>
+        <div class="actions">
+          <a class="go" target="_blank" rel="sponsored nofollow noopener">Get deal</a>
+          <button type="button" class="share" aria-label="Share this deal">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12"/><path d="m7 8 5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg>
+          </button>
         </div>
+        <div class="asof"></div>
       </div>
     </article>
   </template>
