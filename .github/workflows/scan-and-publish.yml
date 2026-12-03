@@ -25,9 +25,6 @@ defaults:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -51,6 +48,7 @@ jobs:
           IMPACT_AUTH_TOKEN: ${{ secrets.IMPACT_AUTH_TOKEN }}
           BESTBUY_API_KEY: ${{ secrets.BESTBUY_API_KEY }}
 
+
       - name: Save price history
         run: |
           git config user.name "deal-bot"
@@ -62,5 +60,14 @@ jobs:
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dealhoundhq/public
+
+  # Publishing runs as its own job, after the scan job has fully finished uploading the site.
+  deploy:
+    needs: scan
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
       - id: deploy
         uses: actions/deploy-pages@v5
