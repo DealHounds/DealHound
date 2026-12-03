@@ -152,6 +152,71 @@
       }
     ]
   },
+  "impact": {
+    "enabled": false,
+    "searches": [
+      {
+        "keyword": "air fryer",
+        "store": "Walmart",
+        "category": "Home & Kitchen"
+      },
+      {
+        "keyword": "tv",
+        "store": "Walmart",
+        "category": "Electronics"
+      },
+      {
+        "keyword": "vacuum",
+        "store": "Walmart",
+        "category": "Home & Kitchen"
+      },
+      {
+        "keyword": "lego",
+        "store": "Walmart",
+        "category": "Toys"
+      },
+      {
+        "keyword": "headphones",
+        "store": "Walmart",
+        "category": "Electronics"
+      },
+      {
+        "keyword": "cookware",
+        "store": "Walmart",
+        "category": "Home & Kitchen"
+      }
+    ]
+  },
+  "bestbuy": {
+    "enabled": false,
+    "minPercentSavings": 10,
+    "searches": [
+      {
+        "q": "laptop",
+        "category": "Computers"
+      },
+      {
+        "q": "tv",
+        "category": "Electronics"
+      },
+      {
+        "q": "headphones",
+        "category": "Electronics"
+      },
+      {
+        "q": "monitor",
+        "category": "Computers"
+      },
+      {
+        "q": "smart watch",
+        "category": "Electronics"
+      },
+      {
+        "q": "video game",
+        "category": "Gaming"
+      }
+    ]
+  },
   "feeds": [
     {
       "enabled": false,
