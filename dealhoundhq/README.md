@@ -31,7 +31,8 @@ Copy `.env.example` to `.env` and fill it in.
 |---|---|---|
 | **Amazon** (main) | Associates tag (e.g. `mydeals-20`) + **Creators API** credential ID/secret | Associates Central → Tools → Creators API |
 | eBay | Developer app keys + eBay Partner Network campaign ID | developer.ebay.com, partnernetwork.ebay.com |
-| Walmart | Walmart.io consumer ID + RSA key + Impact publisher ID | walmart.io, Walmart program on Impact |
+| Walmart, Target, other Impact stores | Impact Account SID + Auth Token, and approval for each store | app.impact.com → Settings → API |
+| Best Buy | Free Best Buy API key (+ Best Buy approved on Impact for commission) | developer.bestbuy.com |
 | Lowe's, Home Depot, Target, Best Buy… | Product feed from their affiliate network | Join on Impact / CJ / Rakuten, download the feed |
 
 **Amazon note:** Amazon shut down the old Product Advertising API (PA-API 5) in 2026. This project uses the
@@ -52,7 +53,11 @@ Edit `deals.config.json`:
   SportsAndOutdoors, Beauty, VideoGames, Fashion, Baby, PetSupplies, Automotive, OfficeProducts`.
 - `social`: how many top deals to prepare posts for (`postsPerScan`), your site address (`siteUrl`), hashtags,
   the disclosure tag, and whether Amazon captions include the price (`amazonShowPrice`, off by default).
-- Turn eBay, Walmart or feeds on with `"enabled": true`.
+- Turn eBay, Impact (Walmart etc.), Best Buy or feeds on with `"enabled": true`.
+- `impact.searches`: a keyword plus the store's name as it appears on Impact. A store you're not approved
+  for yet is skipped automatically. Every Impact link is already your tracking link.
+- `bestbuy.searches`: keywords; only items Best Buy marks as on sale are returned. Links are wrapped in
+  your Best Buy tracking link from Impact once Best Buy approves you there.
 
 **Amazon's rate limit** starts at about 1 request per second and a daily cap, and rises as your sales grow. Each search page costs 1 request. 10 searches × 2 pages every 2 hours ≈ 240 requests a day.
 
@@ -162,7 +167,9 @@ src/deals.js             deal score, de-dupe, fake-discount check, price history
 src/social.js            social media captions (X, Facebook, Instagram)
 src/sources/amazon.js    Amazon Creators API (OAuth, searchItems, OffersV2)
 src/sources/ebay.js      eBay Browse API + Partner Network links
-src/sources/walmart.js   Walmart affiliate API (RSA-signed)
+src/sources/impact.js    Impact partner API (Walmart, Target, Best Buy links...)
+src/sources/bestbuy.js   Best Buy Developer API
+src/sources/walmart.js   Walmart.io affiliate API (older direct route)
 src/sources/feed.js      any CSV/JSON affiliate product feed (Lowe's etc.)
 src/server.js            static server + optional scan timer
 public/                  the website / installable app (posts.html = social post kit)
